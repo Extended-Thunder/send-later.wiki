@@ -1,0 +1,172 @@
+Some things to keep in mind:
+
+# Whenever Send Later delivers a scheduled message, any other messages pending delivery in your Outbox will also be delivered. This is assuming Send Later is configured to deliver unsent messages at send time (see the “Trigger unsent message delivery from Outbox” [[#prefs|preference]]).
+# Scheduled drafts are locked to a particular Thunderbird profile and will only be delivered by a Thunderbird running against the same profile that originally scheduled them. This means that if you use Thunderbird on multiple computers to schedule messages, you need to keep it running on all of those computers for the messages to be delivered. You can “transfer” a draft from one profile to another if need be by editing and rescheduling it.
+# If you use distribution lists within Thunderbird and you add a distribution list to a message and then Send Later, the list will be expanded when you schedule it, ''not'' when it is sent. Any changes you make to the list between when you schedule the message and when it is sent will not be reflected in the sent message.
+# Attachments are frozen when messages are scheduled to be sent. In other words, if you attach a file to a message, then schedule the message with Send Later, then modify the file on disk before the scheduled message is sent, ''your modifications will not be included in the sent message.'' This is also true with recurring messages — when a recurring message is sent and automatically rescheduled, Send Later does ''not'' capture a new version of the attached files.
+# Outgoing message format preferences (<code>Preferences > Composition > Send Options...</code>) do not work with Send Later.<br>&nbsp;''Note'': this may no longer be the case, but I haven’t checked lately. If you do experiment with it let me know the results.
+# I have been told by multiple people that messages sent from or to iCloud or me.com accounts never appear in the recipient’s inbox even though Thunderbird says they were sent successfully. Please note that this is ''not'' a bug in Send Later or Thunderbird, it’s a problem with iCloud. Apparently, Apple thinks it’s OK to run a mail server which arbitrarily and completely silently discards valid email messages with no notification to either the sender or recipient that this has occurred (this is discussed by others on the internet, e.g.: [https://www.macworld.com/article/2029570/silent-email-filtering-makes-icloud-an-unreliable-option.html here], [https://discussions.apple.com/thread/3153039 here], [https://www.cultofmac.com/103703/apple-may-be-invisibly-filtering-your-outgoing-mobileme-email-exclusive/103703/ here], [https://www.imore.com/apple-slipping-lately#comment-610145 here]). I have tried, unfortunately without success, to find a fix or workaround for this problem. The only possible fix I’ve been able to find — and I’m not actually sure it works — is to check your account settings and confirm that the outbound SMTP configuration in Thunderbird for your iCloud account matches the [https://support.apple.com/en-us/HT202304 settings Apple says you should be using].
+# <a name="exquilla"></a>Send Later does not work with ExQuilla, because Send Later depends on being able to put messages into your local Outbox and then send them with the “Send Unsent Messages” command, but [https://exquilla.zendesk.com/entries/25723967-Messages-stuck-in-Outbox “Send Unsent Messages” is not implemented in ExQuilla]. If you would like to see Send Later work with ExQuilla, I suggest you contact the maintainers of ExQuilla and ask them to make sending messages to ExQuilla from the local Outbox work properly; the more people ask, the more likely it is that they will fix this problem. Send Later ''does'' work with [https://addons.thunderbird.net/thunderbird/addon/owl-for-exchange/ Owl for Exchange], the add-on which is intended to replace ExQuilla, when configured as described [[#owl|below]].
+
+=== Send Later doesn’t work with mail servers that discard its “X-Send-Later” headers ===
+
+Some mail servers (most notably, but not exclusively, Microsoft Exchange used through its IMAP gateway) prevent Send Later from working by discarding the <code>X-Send-Later</code> headers that it uses to keep track of message scheduled delivery times. You can tell that this is happening if you schedule a message for delivery, but there are no <code>X-Send-Later-</code> headers when you view the message with <code>View > Message Source</code> (<code>Ctrl+U</code>).
+
+To work around this problem, you need to store your drafts for the affected account in some other Drafts folder, e.g., the one underneath Local Folders. You can set this preference by going to <code>Edit > Account Settings...</code> or <code>Hamburger menu > Account Settings...</code> and viewing the <code>Copies & Folders</code> page for the affected account.
+
+Please note: for Microsoft Exchange in particular, this workaround is only valid when you are accessing Exchange as a generic IMAP server, ''not'' when you are using ExQuilla, which as noted [[#exquilla|just above]] is incompatible with Send Later anyway.
+
+=== Thunderbird must be running for scheduled messages to be sent ===
+
+You need to keep Thunderbird running (and your computer turned on!) for Send Later to be able to send scheduled messages (note that on Mac OS, “running” means there must be at least one main Thunderbird window open; Send Later will not work if the Thunderbird app is running but doesn’t have any open windows). It runs within Thunderbird, which means that when you exit from Thunderbird, it’s not around to check for messages to be sent. If you fail to leave Thunderbird running over the delivery time of one or more messages, then those messages will be delivered shortly after the next time you start Thunderbird. Note that there are various methods and tools for waking up your computer automatically at a pre-specified time, in case you don’t want to keep it running constantly until it’s time to send the messages. For Windows, for example, see: [http://www.lifsoft.com/ [1]], [http://www.vistax64.com/tutorials/166809-task-scheduler-wake-up-computer.html [2]], [https://www.pcworld.com/article/158142/Schedule_your_PCs_Startup_and_Program_Launch.html [3]]. For Linux, see [http://www.osnews.com/story/24111/Wake_Your_Linux_Up_From_Sleep_for_a_Cron_Job [1]]. You can schedule your Mac to wake up automatically by opening System Preferences and clicking on “Energy Saver” and then “Schedule”. Alternatively, see [[#server-side|below]] for a description of how to run Thunderbird on a server to deliver your messages for you.
+
+Or you can consider using a third-party service that holds and delivers scheduled messages for you, instead of Send Later. See, for example:
+
+* http://www.timecave.com/timecave/about.jsp
+* http://www.lettermelater.com/
+* http://www.rightinbox.com/ (Gmail only)
+* http://www.boomeranggmail.com/ (Gmail only)
+
+The list of sites above is provided for informational purposes only; it should not be construed as an endorsement of any of these services. I don’t use them and don’t know how well they work or how trustworthy they are.
+
+=== Return receipts don’t work ===
+
+If you enable the Return Receipt option on a message you are composing, and then you schedule the message to be sent later, when it is sent, no return receipt will be requested. Unfortunately, fixing this requires significant changes to the internal architecture for how scheduled messages are sent, and the changes are difficult since the core Thunderbird components involved are completely undocumented, so I don’t know when I’ll be able to find the time to fix the problem. In the meantime, here’s a workaround (thanks to [http://email.about.com/od/mozillathunderbirdtips/qt/Add_an_Arbitrary_Custom_Header_to_Mozilla_Thunderbird.htm about.com]):
+
+# Open the Thunderbird options dialog with <code>Edit > Preferences...</code>
+# Scroll to the bottom of the “General” page to the <code>Config Editor...</code> button click the “I’ll be careful, I promise!” button if it asks you to.
+# Enter “mail.compose.other.header” in the filter box.
+# Double-click on the mail.compose.other.header setting and set it to “Disposition-Notification-To”. If it already has a non-empty value, add a comma and then “Disposition-Notification-To” to the end of it.
+# Quit from and restart Thunderbird.
+# When you are composing a message for which you want a return receipt and which you want to schedule to be sent later, then click on an empty line in the message header in the compose window, select “Disposition-Notification-To” in the drop-down, and then enter your email address as the value of the header.
+
+If you want to automatically request a return receipt for ''every'' message you send, so that you don’t have to do it manually each time you schedule a message to be sent later, do the following (thanks to [http://kb.mozillazine.org/Custom_headers MozillaZine]):
+
+# Open the advanced configuration editor as described [[#config-editor|above]].
+# Enter “useremail” in the filter box and scan through the matches to find the email address of the account which you want to generate return receipts. Remember the “id''#''” for that account, where “id''#''” here and below means the characters “id” followed by a number which is different for each of your configured accounts.
+# Enter “mail.identity.id''#''.headers” to find out if there are already custom headers configured for the account. If not, then right-click in the settings area to create a new string setting with that name.
+# Put “receipt” as the value of the setting if it’s empty, or append “,receipt” to the end of the existing value.
+# Create a new string setting called “mail.identity.id''#''.header.receipt”, and set its value to “Disposition-Notification-To: ''address''”, where ''address'' is the email address to which you would like return receipts sent.
+
+=== Thunderbird hangs frequently on Windows ===
+
+''Note 1:'' I don’t know if this is still a problem, but I’m leaving it here in case it does come up again.
+
+''Note 2:'' One way to avoid any laggy behavior in Thunderbird is to ensure that the Send Later option “Console log level” is set to “Info” (or “Warn”, “Error”, or “Fatal”). High debug log activity seems to bog Thunderbird down over time.
+
+A number of Send Later users on Windows have reported that when they have Send Later installed, Thunderbird periodically hangs for annoyingly long periods of time during normal use of the application.
+
+This is not actually a bug in Send Later — there is nothing Send Later does that should cause Thunderbird to hang, and some Thunderbird users on Windows have reported this issue even without Send Later installed — but whatever the problem is, Send Later does seem to exacerbate it for some people.
+
+I heard two different potential explanations for this behavior, one anecdotal (i.e., I have been unable to confirm it) and one definitive.
+
+First, the definitive one: If you have “Allow Windows Search to search messages” enabled in the General tab of your Thunderbird options, try turning it off and see if that solves the problem. It appears that the Windows Search indexer sometimes holds extended locks on files that Thunderbird uses, and Thunderbird hangs while waiting for the files to become available.
+
+The other possibility is that your real-time antivirus scanner is doing the same thing as the Windows Search indexer, i.e., holding a lock on a file that Thunderbird uses while scanning it for viruses. You can check if this is the case by temporarily disabling real-time protection and seeing if the Thunderbird hangs go away. The “temporarily” is important — you don’t want to permanently disable real-time protection, since it’s important to protect your computer from viruses!
+
+If this does turn out to be the problem, then the people who develop and support Thunderbird recommend excluding Thunderbird mailbox files from antivirus scanning, if your antivirus software has real-time protection (i.e., scans files when they are created, opened, or executed), as most modern antivirus software does. Their reasoning behind this recommendation is that mailbox files are never executed directly, so viruses lurking in mailbox files are not a threat. They only become a threat when they are saved separately by Thunderbird when you ask it to open or save an attachment. As long as your antivirus software scans those saved attachments in real-time, it is not dangerous to disable scanning of mailbox files. If you do decide to do this, then you need to identify the location of your Thunderbird profile folder, and tell your antivirus software to exclude the “ImapMail” and “Mail” subdirectories of that folder from scanning. You may also wish to exclude “global-messages-db.sqlite*” in that folder.
+
+Two notes about this:
+
+# If your antivirus software does not have real-time protection, or if it has it but you have it turned off, then I personally do ''not'' recommend excluding Thunderbird mailbox files from your scheduled antivirus scans.
+# The recommendation above for excluding Thunderbird mailbox files from scans comes from the Thunderbird team, not from me. See [https://wiki.mozilla.org/Thunderbird:Testing:Antivirus_Related_Performance_Issues their wiki] for more information. I am not endorsing this recommendation; I’m just passing it on.
+
+Something to keep in mind is that the ''size'' of your Thunderbird files is contributing to the problem. Larger files take longer for antivirus products to scan. You may have large files in your Thunderbird profile for several reasons, including: you have folders containing many messages that you have configured to store local copies; you have many messages across your entire account and you have the global search feature enabled, since that means the global search index file will itself be very large; you have folders that haven’t been compacted in a very long time so they have a lot of wasted space in them their local storage files; you have an old Thunderbird profile which as a result has index files that have a lot of wasted space in them. Given these possibilities, here are some ideas that might help reduce the size of the files in your profile and thereby reduce the duration of hangs:
+
+* don’t store local copies of messages in folders whose messages you don’t access that often and don’t need to be able to full-text search;
+* split up very large folders into multiple folders containing fewer messages (as I rule, I personally try not to let folders grow above 200MB; I find the [https://freeshell.de/~kaosmos/index-en.html#foldersize ShowFolderSize extension] particularly useful for this);
+* disable the global search index if you don’t use it;
+* limit which folders are included in your global search results;
+* [https://support.mozilla.org/en-US/kb/rebuilding-global-database rebuild your global search index] periodically (follow the instructions in that link for locating the search index file, and check how large it is before and after you rebuild it, to see if rebuilding it actually reduces its size significantly and therefore makes this work continuing to do in the future);
+* compact all your folders (<code>File > Compact Folders</code>); or
+* worst-case scenario, [https://support.mozilla.org/en-US/kb/using-multiple-profiles rebuild your Thunderbird profile] to see if that helps.
+
+Another option, which we list separately from the bulleted list above because it is still in the experimental phase (at least as of when this paragraph was written in September 2016), is to [https://wiki.mozilla.org/Thunderbird/Maildir switch to Maildir storage], which stores each incoming messages in a separate file. Be careful about this, however, because although it mostly works, as I just noted it isn’t yet fully supported.
+
+If you encounter this issue and come up with a solution that works and is different from the solutions outlined above, please [[#help|let us know]]!
+
+=== Errors you might encounter ===
+
+<!-- User alert needs to be implemented in Send Later 8 for this to be relevant.
+#### Missing drafts folder
+
+If Thunderbird warns you repeatedly when Send Later is installed that
+you are missing a Drafts folder, you need to go through your accounts
+and make sure that the Drafts folder required by Thunderbird exists for
+all of them. Here's the most reliable way to do that:
+
+1.  Open a new message window.
+2.  Type something random (doesn't matter what) in the To and Subject
+    fields of the message to ensure that it is a "valid" draft.
+3.  Click the "Save" button to save the draft.
+4.  If you have multiple accounts, then change the "From" field of the
+    draft one by one to each of the other accounts and click "Save" for
+    each of them.
+5.  When are done, close the window and delete the draft from the Drafts
+    folder of the last account into which you saved it.
+-->
+<a name="outbox-copy-failure"></a> #### “Error sending unsent messages”
+
+If you’re reading this section, it’s probably because you got a pop-up alert that said this (or the equivalent in another language):
+
+<blockquote>Send Later: Error copying scheduled message to Outbox for delivery (code %x). Send Later has been disabled!
+</blockquote>
+This means that Send Later encountered an error when attempting to copy a scheduled message from your Drafts folder to your Outbox for delivery. Because of this error, it’s possible that things are in an inconsistent state, such that the message in question is in your Outbox ''and'' your Drafts folder at the same time. If this is the case, then there is a risk that Send Later will keep trying to send it over and over again every minute, and as a result many copies of the message could end up being sent. To prevent this from happening, Send Later disables itself temporarily, by setting the “Check every <u> # </u> minutes” preference to <code>0</code>, [[#senddrafts|disabling the message send process]].
+
+You should:
+
+# Check your Outbox (under Local Folders) to see if there is a scheduled message stuck there waiting to be sent. If so, and the message looks complete, run run File > Send Unsent Messages to send it. If the message looks incomplete, delete it.
+# If there was no message in your Outbox, or if it was incomplete and you deleted it, then you’re probably fine. Restart Thunderbird to turn Send Later back on.
+# Otherwise, check your Drafts folder to see if there’s another copy there of the message that you just sent from your Outbox, and if so, delete it from Drafts (unless it’s a recurring message, in which case you should open and reschedule it for the next time you want it to be sent).
+# Change the “Check every <u> # </u> minutes” preference to a non-zero value.
+# If the problem persists, follow [[#corrupt-outbox|these instructions]] for repairing a corrupt Outbox.
+# If the problem persists after that, [[#help|let us know]].
+
+<!--
+<a name="drafts-copy-failure"></a>
+#### "Error copying recurring message"
+
+If you're reading this section, it's probably because you got a pop-up
+alert that said this (or the equivalent in another language):
+
+> Send Later: Error copying recurring message into Drafts folder (code
+%x). Send Later has been disabled!
+
+This means that Send Later sent a recurring message and then tried to
+save a new copy of it in your Drafts folder with the next scheduled date
+for it to be sent, but an error occurred while saving the new draft.
+It's possible that the error is specious and the draft was saved
+successfully, and it's possible that the draft was lost because of the
+error. There's no way for the add-on to tell, so it disables itself just
+to be save. You should:
+
+1.  Check your Sent Items folder to find out which scheduled message was
+    just sent.
+2.  Check your Drafts folder to check if the message is there with the
+    correct next scheduled delivery date. If so, you're fine, and you
+    can restart Thunderbird to turn Send Later back on.
+3.  If the message was lost from your Drafts folder, then copy it from
+    your Sent Items folder into your Drafts folder, double-click on it
+    to edit the draft, and then reschedule it for the next time you want
+    it to be delivered with the correct recurrence. Then restart
+    Thunderbird to turn Send Later back on.
+4.  If the problem happens again,
+    [contact us](mailto:send-later-support@extended-thunder.org?subject=Send%20Later)
+    and we'll try to help you figure out what's wrong and how to fix it.
+ -->
+<a name="corrupt-drafts-error"></a> #### Corrupt drafts folder
+
+If you’re reading this section, it’s probably because you got a pop-up alert that said something like this (or the equivalent in another language):
+
+<blockquote>Send Later: Folder ''URL-of-Drafts-folder'' may be corrupt. Please open its properties and repair it.
+</blockquote>
+The root cause of this issue is actually an intermittent Thunderbird bug which sometimes causes folders to become corrupted; it is ''not'' due to a bug in Send Later, but the add-on is warning you about it so you can fix the underlying issue and keep the add-on working properly for you. If you are able to determine from the error message which Drafts folder is corrupt, and you can see that folder in the Thunderbird folder list, then do just what the error pop-up says: right-click on the folder, select “Properties”, and click on the “Repair” button. If that doesn’t fix the problem, or if it isn’t obvious which folder is causing the problem, then do the following:
+
+# Open a compose window.
+# Add an email address and some text to the draft, just so that it’s not totally empty.
+# Iterate through all of the identities, i.e., the email address / account combinations you are able to select in the drop-down next to “From:”.
+# For each identity, click “Save” to save the draft in the drafts folder for that identity. This will force Thunderbird to create the Drafts folder if it doesn’t already exist.
+# When you’re done, close the compose window and delete the draft from the last Drafts folder. Thunderbird should have already been smart enough to remove it from the others as you iterated through them.
+# When all that is done, repair all of the drafts folders as described [[#drafts-cleanup|below]].
+
+If this doesn’t fix the problem for you, then [[#help|ask for help]].
