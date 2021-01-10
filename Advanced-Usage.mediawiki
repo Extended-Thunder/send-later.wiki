@@ -10,7 +10,7 @@ You can schedule a message to be sent repeatedly by selecting "minutely", "daily
 
 When you select one of the recurrence options, the Send Later dialog changes slightly to look something like this:
 
-[[File:assets/v8-extended-dialog.png]]
+<img src="https://extended-thunder.github.io/send-later/assets/v8-extended-dialog.png">
 
 New controls appear in the dialog. Exactly what new options appear depends on which recurrence type you have selected.
 
