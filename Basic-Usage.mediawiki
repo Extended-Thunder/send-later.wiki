@@ -1,6 +1,6 @@
-When you want to schedule a message for later delivery, either select the <code>File &gt; Send Later</code> menu command in the message composition window, or hit <code>Ctrl-Shift-Enter</code>, or click on the “Send Later” button in the composition window’s toolbar. This will pop up the following dialog:
+When you want to schedule a message for later delivery, either select the <code>File > Send Later</code> menu command in the message composition window, or hit <code>Ctrl-Shift-Enter</code>, or click on the “Send Later” button in the composition window’s toolbar. This will pop up the following dialog:
 
-[[File:assets/v8-dialog.png|frame|none|alt=|caption Send Later prompt window]]
+<img src="https://extended-thunder.github.io/send-later/assets/v8-dialog.png" alt="caption Send Later prompt window">
 
 Here is what you can do from this dialog:
 
@@ -8,7 +8,7 @@ Here is what you can do from this dialog:
 * '''Schedule a recurring message.''' See [[#recurring|below]].
 * '''Schedule a one-shot or recurring message using one of the built-in scheduling functions, or a function you’ve written or imported yourself.''' See [[#dynamic|below]].
 * '''Send the message using one of the shortcut buttons.''' Click “15 mins later”, “30 mins later”, or “2 hours later” to send the message the indicated amount of time into the future. The functionality of these shortcuts can be customized.
-* '''Deposit the message into your Outbox for later delivery by Thunderbird.''' If you click “Put in Outbox” the message will be copied immediately into your Outbox. This is the behavior of the standard Thunderbird “Send Later” command before you installed the add-on. The message will then be sent if you execute <code>File &gt; Send Unsent Messages</code>, or if you go into and out of offline mode, or if you exit and restart Thunderbird. In the latter two cases, Thunderbird may or may not prompt for confirmation before sending unsent messages, depending on how you have configured it.
+* '''Deposit the message into your Outbox for later delivery by Thunderbird.''' If you click “Put in Outbox” the message will be copied immediately into your Outbox. This is the behavior of the standard Thunderbird “Send Later” command before you installed the add-on. The message will then be sent if you execute <code>File > Send Unsent Messages</code>, or if you go into and out of offline mode, or if you exit and restart Thunderbird. In the latter two cases, Thunderbird may or may not prompt for confirmation before sending unsent messages, depending on how you have configured it.
 * '''Send the message immediately.''' If you click “Send Now” the message will be delivered immediately, as if you had executed the “Send” command instead of “Send Later”. Note that you can activate this button by hitting Alt+Shift+N or the equivalent on your platform or in your language.
 
 === Time-of-day and day-of-week restrictions ===
