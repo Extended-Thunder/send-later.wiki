@@ -1,23 +1,27 @@
+= Finding the options page =
+
 You can get to the add-on’s preferences page in two ways:
 
 # Click on “Send Later” in the status bar at the bottom of your main window and select “Send Later preferences” from the pop-up menu. The preferences will open in a new tab.
 # Select “Add-ons” from the hamburger menu or the Tools menu. The extension manager will open in a new tab. Click on “Send Later”, and then on the “Preferences” tab.
 
+= Available options =
+
 Here is the main preferences screen, followed by explanations of the various settings:
 
 <img src="https://extended-thunder.github.io/send-later/assets/v8-options.png">
 
-=== Check every <u> # </u> minutes ===
+== Check every <u> # </u> minutes ==
 
 This preference controls how often the add-on checks for messages whose delivery time has arrived. The default, once per minute, is adequate for most people. In rare cases, you may need to use a higher value (lower frequency) if you have a very large number of messages in your Drafts folder and the Send Later status indicator at the bottom of your Thunderbird window is constantly “Checking”.
 
-=== “Send” does “Send Later” ===
+== “Send” does “Send Later” ==
 
-If it is enabled, this preference causes the scheduling dialog to pop up not only when you run the “Send Later” command, but also, when you run “Send”, whether it’s by clicking the “Send” button, selecting <code>File &gt; Send Now</code>, or typing <code>Ctrl-Enter</code>. It’ll therefore prevent you from accidentally sending a message now that you meant to schedule for later. This feature is ''not'' enabled by default.
+If it is enabled, this preference causes the scheduling dialog to pop up not only when you run the “Send Later” command, but also, when you run “Send”, whether it’s by clicking the “Send” button, selecting <code>File > Send Now</code>, or typing <code>Ctrl-Enter</code>. It’ll therefore prevent you from accidentally sending a message now that you meant to schedule for later. This feature is ''not'' enabled by default.
 
 Note that this preference and the following one are mutually exclusive.
 
-=== “Send” delays messages by: <u> # </u> minutes ===
+== “Send” delays messages by: <u> # </u> minutes ==
 
 If enabled, this preference causes all messages you send by clicking Send or typing <code>Ctrl-Enter</code> to be automatically scheduled to be sent by Send Later at the specified number of minutes into the future.
 
@@ -25,55 +29,55 @@ This essentially replicates the functionality provided by some email providers t
 
 Note that this preference and the previous one are mutually exclusive.
 
-=== Mark scheduled drafts as read ===
+== Mark scheduled drafts as read ==
 
 By default when Send Later saves a scheduled messages into your Drafts folder, it marks the message as “read” so that your Drafts folder doesn’t show up in the folder list as having unread messages in it. If you prefer for scheduled Drafts to show up as “unread” to remind you that they’re there, then uncheck this preference.
 
-=== Bind Alt-Shift-Enter instead of Ctrl-Shift-Enter ===
+== Bind Alt-Shift-Enter instead of Ctrl-Shift-Enter ==
 
 This preference causes the pop-up Send Later dialog to be bound to the key sequence Alt-Shift-Enter instead of <code>Ctrl-Shift-Enter</code>. When this feature is activated, <code>Ctrl-Shift-Enter</code> reverts to the original Thunderbird functionality, i.e. depositing the message into the Outbox.
 
-=== Show Send Later Column ===
+== Show Send Later Column ==
 
 This preference controls whether a column showing the scheduled delivery times of messages that have them is displayed when viewing a Drafts folder.
 
-=== Show Send Later Header ===
+== Show Send Later Header ==
 
 This preference controls whether the Send Later schedule should be displayed alongside the “From” “Subject” and “To” fields when viewing messages that have Send Later headers.
 
-=== Show Send Later in Status Bar ===
+== Show Send Later in Status Bar ==
 
 This preference controls whether the add-on shows its current status in the Status Bar at the bottom of the Thunderbird window. The number of pending scheduled messages, or “IDLE” is displayed if there are none.
 
-=== Trigger unsent message delivery from Outbox ===
+== Trigger unsent message delivery from Outbox ==
 
 This preference controls whether the add-on actually sends messages when their delivery time arrives, or rather should just deposit them into your Outbox and leave them there until the next time you send unsent messages as described above. You might want to disable this setting if you use some other add-on to manage your message delivery. See the [[#caveats|Caveats section below]] for more information about this.
 
-=== Enforce time and day restrictions at delivery time ===
+== Enforce time and day restrictions at delivery time ==
 
 As described [[#recurring|below]], Send Later supports restrictions on the time of day and day of the week when recurring scheduled messages are delivered. These restrictions are enforced when a message is scheduled, i.e., the scheduled send time of a message will never violate the time and weekday restrictions specified for that message.
 
 Having said that, this preference controls what happens when a message isn’t delivered at its scheduled time because Thunderbird isn’t running or your computer is asleep, and then when Thunderbird wakes up, the current time violates the time and/or weekday restrictions on the message. By default, when this preference is disabled, Send Later delivers late messages immediately even in violation of their time/weekday restrictions. In contrast, when the preference is enabled, the add-on waits until the time/weekday restrictions are satisfied before delivery.
 
-=== Don’t deliver messages more than <u> # </u> minutes late ===
+== Don’t deliver messages more than <u> # </u> minutes late ==
 
 This preference controls what happens when Send Later encounters a message that was scheduled to send some time in the past. This can happen if Thunderbird was closed, or the computer was asleep at the actual scheduled time. If this option is disabled, those messages will be sent immediately next time Send Later is able to do so. If this option is enabled, then Send Later will pop up a warning about any such messages and leave them for you to reschedule by editing the relevant draft message by hand.
 
-=== Shortcut buttons ===
+== Shortcut buttons ==
 
 In addition to these main settings, you can change the behavior of the shortcut buttons. Each of these buttons is bound to a [[#dynamic|dynamic function]], which by default is set to perform a simple delay. However, you can choose any dynamic function you’d like, or write your own using the dynamic function editor, described below. Each button can pass different arguments to the dynamic function, thereby enabling you to reuse a single function for multiple shortcuts.
 
 The shortcuts can be accessed from within a message composition window using the keyboard commands <code>Ctrl+Alt+1</code>, <code>Ctrl+Alt+2</code>, and<code>Ctrl+Alt+3</code>, or from within the scheduler popup dialog using <code>Ctrl+1</code>, <code>Ctrl+2</code>, and <code>Ctrl+3</code>.
 
-[[File:assets/v8-shortcut-options.png|frame|none|alt=|caption Send Later shortcut preferences]]
+<img src="https://extended-thunder.github.io/send-later/assets/v8-shortcut-options.png" alt="caption Send Later shortcut preferences">
 
 <ul>
 <li><p>'''Button label''' specifies the string that is displayed in the button.</p>
-You can bind shortcuts to “[https://www.w3schools.com/jsref/prop_html_accesskey.asp access keys]” by placing an <code>&amp;</code> in front of any letter. For example, setting a button label to <code>&amp;Business hours</code> will be displayed in the scheduler dialog as “<u>B</u>usiness hours”, and can be activated with <code>Alt+Shift+B</code> (<code>Ctrl+Option+B</code> on Mac). Note: this assumes that nothing else in the dialog is bound to Alt+Shift+B, which may not be the case depending on your language settings.</li>
+You can bind shortcuts to “[https://www.w3schools.com/jsref/prop_html_accesskey.asp access keys]” by placing an <code>&</code> in front of any letter. For example, setting a button label to <code>&Business hours</code> will be displayed in the scheduler dialog as “<u>B</u>usiness hours”, and can be activated with <code>Alt+Shift+B</code> (<code>Ctrl+Option+B</code> on Mac). Note: this assumes that nothing else in the dialog is bound to Alt+Shift+B, which may not be the case depending on your language settings.</li>
 <li>'''Function name''' Specifies which [[#dynamic|dynamic function]] will be attached to this shortcut button.</li>
 <li><p>'''Input arguments''' Arguments that will be passed to the dynamic function that may modify its behavior. See the section on [[#dynamic|dynamic functions]] for details on what these arguments can do.</p></li></ul>
 
-=== Dynamic function editor ===
+== Dynamic function editor ==
 
 You can create and edit your own scheduling and recurrence functions by writing JavaScript code in the function editor. See the documentation on [[#dynamic|dynamic scheduling functions]] for how these functions work.
 
@@ -83,14 +87,14 @@ You can test your function by entering input values in the <code>test</code> are
 
 Note that the builtin functions cannot be edited, but they can be copied/pasted into new functions. They provide a good starting point for creating your own scheduling functions.
 
-=== Advanced configuration editor ===
+== Advanced configuration editor ==
 
 There are some preferences which do not have corresponding UI elements in the options dialog. Also, there are occasions where you just need fine-grained control over your preferences. The advanced configuration editor allows you to modify all of Send Later’s preferences manually, using JSON-formatted input. Hopefully the interface is pretty self explanatory, but I highly recommend avoiding this feature unless you know what you’re doing.
 
-=== Console log level ===
+== Console log level ==
 
 Controls how much detail you want to see in the debug console. Setting this to “Debug”, “Trace”, or “All” will make Send Later very chatty, and can actually start to slow down Thunderbird over time as the debug log gets very long. I recommend leaving this on the default “Info” level unless you need to investigate the source of a bug.
 
-=== Reset preferences ===
+== Reset preferences ==
 
 Resets all preferences to their default state. Will prompt for confirmation before proceeding, but cannot be undone without manually setting everything again by hand.
