@@ -40,7 +40,7 @@ The part of Send Later that interprets the send times you type into the text box
 * You can type “tomorrow” or “the day after tomorrow”.
 * You can type “in 3 minutes” or “3 minutes from now”.
 
-See [https://sugarjs.com/dates/#/Parsing this page] for more examples. These apply in all of the languages that Send Later supports, not just in English. If you encounter something you think the add-on should understand but doesn’t, [[#help|let us know]].
+See [https://sugarjs.com/dates/#/Parsing this page] for more examples. These apply in all of the languages that Send Later supports, not just in English. If you encounter something you think the add-on should understand but doesn’t, [[Getting help|let us know]].
 
 = What happens when you schedule a message? =
 
