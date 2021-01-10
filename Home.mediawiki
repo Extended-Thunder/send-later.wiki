@@ -11,7 +11,7 @@ Release notes for each new version of Send Later are published there and
 [https://github.com/Extended-Thunder/send-later/releases on GitHub].
 
 If you have any comments, questions, or feedback about the add-on, please
-[[help|get in touch]].
+[[Getting help|get in touch]].
 
 ''Note: This documentation is written for Thunderbird 78 or newer. Things might be
 slightly different for older versions.''
