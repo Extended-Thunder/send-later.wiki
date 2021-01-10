@@ -1,0 +1,13 @@
+== Method 1 ==
+
+# In Thunderbird, open the extension manager with the <code>Tools > Add-ons</code> menu-bar command or <code>Add-ons</code> from the hamburger menu in the upper right corner of the main Thunderbird window.
+# Enter "Send Later" in the search box and hit Enter.
+# Find the "Send Later" add-on in the search results and click the "Add to Thunderbird" button. Click "OK" when prompted.
+# Recommended: restart Thunderbird when it's done installing.
+
+== Method 2 (use only if Method 1 doesn't work) ==
+
+# Download the add-on as an ".xpi" file from [https://addons.thunderbird.net/thunderbird/addon/send-later-3/ addons.thunderbird.net], saving it to your Desktop or another obvious location.<br>* Note: download the file using <code>Right click > Save link as</code>, otherwise your web browser might think you are trying to install a browser extension.
+# In Thunderbird, select the <code>Tools > Add-ons</code> menu-bar command or <code>Add-ons</code> from the hamburger menu.
+# From here you can either drag-drop the <code>.xpi</code> file into Thunderbird, or click the gear icon at the top of the page, select <code>Install Add-on From File...</code>, and browse to the path of your downloaded <code>.xpi</code> package.
+# Recommended: restart Thunderbird after the add-on is installed.
