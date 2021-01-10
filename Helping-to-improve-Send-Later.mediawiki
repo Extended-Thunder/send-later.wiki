@@ -2,7 +2,7 @@
 
 If the add-on’s messages display in a different language than the rest of Thunderbird, then that means that it hasn’t been translated for your language. Translating the add-on is done through [https://crwd.in/send-later Crowdin] and is quite easy. Everything you need to know is explained [https://github.com/Extended-Thunder/send-later/blob/master/TRANSLATING.md here].
 
-I am happy to help you out if you encounter any problems with Crowdin or have any questions, and the wonderful team of current translators are available to help as well. If you are interested in translating the add on into your language, feel free to either [[#help|start a discussion about it]], or just jump right in on Crowdin. Thanks!
+I am happy to help you out if you encounter any problems with Crowdin or have any questions, and the wonderful team of current translators are available to help as well. If you are interested in translating the add on into your language, feel free to either [[Getting help|start a discussion about it]], or just jump right in on Crowdin. Thanks!
 
 = Hacking =
 
