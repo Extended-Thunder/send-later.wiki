@@ -1,3 +1,5 @@
+= Caveats =
+
 Some things to keep in mind:
 
 # Whenever Send Later delivers a scheduled message, any other messages pending delivery in your Outbox will also be delivered. This is assuming Send Later is configured to deliver unsent messages at send time (see the “Trigger unsent message delivery from Outbox” [[#prefs|preference]]).
@@ -8,7 +10,9 @@ Some things to keep in mind:
 # I have been told by multiple people that messages sent from or to iCloud or me.com accounts never appear in the recipient’s inbox even though Thunderbird says they were sent successfully. Please note that this is ''not'' a bug in Send Later or Thunderbird, it’s a problem with iCloud. Apparently, Apple thinks it’s OK to run a mail server which arbitrarily and completely silently discards valid email messages with no notification to either the sender or recipient that this has occurred (this is discussed by others on the internet, e.g.: [https://www.macworld.com/article/2029570/silent-email-filtering-makes-icloud-an-unreliable-option.html here], [https://discussions.apple.com/thread/3153039 here], [https://www.cultofmac.com/103703/apple-may-be-invisibly-filtering-your-outgoing-mobileme-email-exclusive/103703/ here], [https://www.imore.com/apple-slipping-lately#comment-610145 here]). I have tried, unfortunately without success, to find a fix or workaround for this problem. The only possible fix I’ve been able to find — and I’m not actually sure it works — is to check your account settings and confirm that the outbound SMTP configuration in Thunderbird for your iCloud account matches the [https://support.apple.com/en-us/HT202304 settings Apple says you should be using].
 # <a name="exquilla"></a>Send Later does not work with ExQuilla, because Send Later depends on being able to put messages into your local Outbox and then send them with the “Send Unsent Messages” command, but [https://exquilla.zendesk.com/entries/25723967-Messages-stuck-in-Outbox “Send Unsent Messages” is not implemented in ExQuilla]. If you would like to see Send Later work with ExQuilla, I suggest you contact the maintainers of ExQuilla and ask them to make sending messages to ExQuilla from the local Outbox work properly; the more people ask, the more likely it is that they will fix this problem. Send Later ''does'' work with [https://addons.thunderbird.net/thunderbird/addon/owl-for-exchange/ Owl for Exchange], the add-on which is intended to replace ExQuilla, when configured as described [[#owl|below]].
 
-=== Send Later doesn’t work with mail servers that discard its “X-Send-Later” headers ===
+= Known limitations =
+
+== Send Later doesn’t work with mail servers that discard its “X-Send-Later” headers ==
 
 Some mail servers (most notably, but not exclusively, Microsoft Exchange used through its IMAP gateway) prevent Send Later from working by discarding the <code>X-Send-Later</code> headers that it uses to keep track of message scheduled delivery times. You can tell that this is happening if you schedule a message for delivery, but there are no <code>X-Send-Later-</code> headers when you view the message with <code>View > Message Source</code> (<code>Ctrl+U</code>).
 
@@ -16,7 +20,7 @@ To work around this problem, you need to store your drafts for the affected acco
 
 Please note: for Microsoft Exchange in particular, this workaround is only valid when you are accessing Exchange as a generic IMAP server, ''not'' when you are using ExQuilla, which as noted [[#exquilla|just above]] is incompatible with Send Later anyway.
 
-=== Thunderbird must be running for scheduled messages to be sent ===
+== Thunderbird must be running for scheduled messages to be sent ==
 
 You need to keep Thunderbird running (and your computer turned on!) for Send Later to be able to send scheduled messages (note that on Mac OS, “running” means there must be at least one main Thunderbird window open; Send Later will not work if the Thunderbird app is running but doesn’t have any open windows). It runs within Thunderbird, which means that when you exit from Thunderbird, it’s not around to check for messages to be sent. If you fail to leave Thunderbird running over the delivery time of one or more messages, then those messages will be delivered shortly after the next time you start Thunderbird. Note that there are various methods and tools for waking up your computer automatically at a pre-specified time, in case you don’t want to keep it running constantly until it’s time to send the messages. For Windows, for example, see: [http://www.lifsoft.com/ [1]], [http://www.vistax64.com/tutorials/166809-task-scheduler-wake-up-computer.html [2]], [https://www.pcworld.com/article/158142/Schedule_your_PCs_Startup_and_Program_Launch.html [3]]. For Linux, see [http://www.osnews.com/story/24111/Wake_Your_Linux_Up_From_Sleep_for_a_Cron_Job [1]]. You can schedule your Mac to wake up automatically by opening System Preferences and clicking on “Energy Saver” and then “Schedule”. Alternatively, see [[#server-side|below]] for a description of how to run Thunderbird on a server to deliver your messages for you.
 
@@ -29,7 +33,7 @@ Or you can consider using a third-party service that holds and delivers schedule
 
 The list of sites above is provided for informational purposes only; it should not be construed as an endorsement of any of these services. I don’t use them and don’t know how well they work or how trustworthy they are.
 
-=== Return receipts don’t work ===
+== Return receipts don’t work ==
 
 If you enable the Return Receipt option on a message you are composing, and then you schedule the message to be sent later, when it is sent, no return receipt will be requested. Unfortunately, fixing this requires significant changes to the internal architecture for how scheduled messages are sent, and the changes are difficult since the core Thunderbird components involved are completely undocumented, so I don’t know when I’ll be able to find the time to fix the problem. In the meantime, here’s a workaround (thanks to [http://email.about.com/od/mozillathunderbirdtips/qt/Add_an_Arbitrary_Custom_Header_to_Mozilla_Thunderbird.htm about.com]):
 
@@ -48,7 +52,7 @@ If you want to automatically request a return receipt for ''every'' message you 
 # Put “receipt” as the value of the setting if it’s empty, or append “,receipt” to the end of the existing value.
 # Create a new string setting called “mail.identity.id''#''.header.receipt”, and set its value to “Disposition-Notification-To: ''address''”, where ''address'' is the email address to which you would like return receipts sent.
 
-=== Thunderbird hangs frequently on Windows ===
+== Thunderbird hangs frequently on Windows ==
 
 ''Note 1:'' I don’t know if this is still a problem, but I’m leaving it here in case it does come up again.
 
@@ -85,7 +89,7 @@ Another option, which we list separately from the bulleted list above because it
 
 If you encounter this issue and come up with a solution that works and is different from the solutions outlined above, please [[#help|let us know]]!
 
-=== Errors you might encounter ===
+= Errors you might encounter =
 
 <!-- User alert needs to be implemented in Send Later 8 for this to be relevant.
 #### Missing drafts folder
@@ -105,7 +109,8 @@ all of them. Here's the most reliable way to do that:
 5.  When are done, close the window and delete the draft from the Drafts
     folder of the last account into which you saved it.
 -->
-<a name="outbox-copy-failure"></a> #### “Error sending unsent messages”
+
+== “Error sending unsent messages” ==
 
 If you’re reading this section, it’s probably because you got a pop-up alert that said this (or the equivalent in another language):
 
@@ -154,7 +159,8 @@ to be save. You should:
     [contact us](mailto:send-later-support@extended-thunder.org?subject=Send%20Later)
     and we'll try to help you figure out what's wrong and how to fix it.
  -->
-<a name="corrupt-drafts-error"></a> #### Corrupt drafts folder
+
+== Corrupt drafts folder ==
 
 If you’re reading this section, it’s probably because you got a pop-up alert that said something like this (or the equivalent in another language):
 
