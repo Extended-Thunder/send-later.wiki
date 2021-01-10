@@ -7,5 +7,4 @@
 [[Troubleshooting]]  
 [[Helping to improve Send Later]]  
 [[Getting help]]  
-[[Support Send Later!]]  
 [[Credits]]
