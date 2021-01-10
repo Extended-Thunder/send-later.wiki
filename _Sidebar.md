@@ -4,7 +4,7 @@
 [[Preferences]]  
 [[Caveats and known issues]]  
 [[Advanced Usage]]  
-[Troubleshooting]]  
+[[Troubleshooting]]  
 [[Helping to improve Send Later]]  
 [[Getting help]]  
 [[Support Send Later!]]  
