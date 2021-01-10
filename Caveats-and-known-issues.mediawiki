@@ -87,7 +87,7 @@ Something to keep in mind is that the ''size'' of your Thunderbird files is cont
 
 Another option, which we list separately from the bulleted list above because it is still in the experimental phase (at least as of when this paragraph was written in September 2016), is to [https://wiki.mozilla.org/Thunderbird/Maildir switch to Maildir storage], which stores each incoming messages in a separate file. Be careful about this, however, because although it mostly works, as I just noted it isn’t yet fully supported.
 
-If you encounter this issue and come up with a solution that works and is different from the solutions outlined above, please [[#help|let us know]]!
+If you encounter this issue and come up with a solution that works and is different from the solutions outlined above, please [[Getting help|let us know]]!
 
 = Errors you might encounter =
 
@@ -125,7 +125,7 @@ You should:
 # Otherwise, check your Drafts folder to see if there’s another copy there of the message that you just sent from your Outbox, and if so, delete it from Drafts (unless it’s a recurring message, in which case you should open and reschedule it for the next time you want it to be sent).
 # Change the “Check every <u> # </u> minutes” preference to a non-zero value.
 # If the problem persists, follow [[#corrupt-outbox|these instructions]] for repairing a corrupt Outbox.
-# If the problem persists after that, [[#help|let us know]].
+# If the problem persists after that, [[Getting help|let us know]].
 
 <!--
 <a name="drafts-copy-failure"></a>
@@ -175,4 +175,4 @@ The root cause of this issue is actually an intermittent Thunderbird bug which s
 # When you’re done, close the compose window and delete the draft from the last Drafts folder. Thunderbird should have already been smart enough to remove it from the others as you iterated through them.
 # When all that is done, repair all of the drafts folders as described [[#drafts-cleanup|below]].
 
-If this doesn’t fix the problem for you, then [[#help|ask for help]].
+If this doesn’t fix the problem for you, then [[Getting help|ask for help]].
