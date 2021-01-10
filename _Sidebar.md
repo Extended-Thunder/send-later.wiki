@@ -1,4 +1,5 @@
 [[Introduction|Home]]  
 [[Installation]]  
 [[Basic Usage]]  
-[[Preferences]]
+[[Preferences]]  
+[[Caveats and known issues]]
