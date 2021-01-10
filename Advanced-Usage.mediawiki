@@ -1,10 +1,10 @@
-=== Hot keys ===
+= Hot keys =
 
 You can hit <code>Ctrl-1</code>, <code>Ctrl-2</code>, or <code>Ctrl-3</code> in the scheduler pop-up to activate the first, second or third preset key, respectively. Pressing the <code>Esc</code> key in the pop-up to cancels scheduling and returns to editing the message. You can hit <code>Enter</code> from anywhere in the pop-up to send the message at the specified time, i.e., hitting Enter is equivalent to clicking the "Send Later at [specified time]" button. You can hit <code>Alt-Shift-N</code> in the pop-up (or the equivalent in other languages) to send the message right now, (i.e., it is equivalent to clicking the "Send Now" button), or <code>Alt+Shift+O</code> to place the message in the outbox.
 
 In the composition window itself (i.e., not in the Send Later pop-up dialog), you can hit <code>Ctrl-Alt-1</code>, <code>Ctrl-Alt-2</code>, or <code>Ctrl-Alt-3</code> to activate the corresponding shortcut action.
 
-=== Recurring messages ===
+= Recurring messages =
 
 You can schedule a message to be sent repeatedly by selecting "minutely", "daily", "weekly", "monthly" or "yearly" in the scheduling pop-up. Immediately after Send Later delivers the message, it calculates a new delivery time based on the frequency you specified and saves a new draft back into your Drafts folder with the new delivery time. This will continue for as long as you leave the message in your Drafts folder with recurrence enabled. To stop the message from being delivered any more, remove it from your Drafts folder, or edit the draft and save it without scheduling.
 
@@ -26,11 +26,11 @@ Here are some things to keep in mind about recurring messages:
 * Similarly, if you schedule a yearly message on February 29, then it’ll be delivered on March 1 in non-leap years.
 * If several scheduled send times for a message pass without Thunderbird being running, then the next time you run Thunderbird, it’ll only send the messages once for that interval. For example, if you have a daily message scheduled, and you leave Thunderbird shut down for a week, then when you start it up, it’ll only send one copy of that message instead of seven, and then reschedule it for delivery again tomorrow.
 
-==== Time/date restrictions on recurring messages ====
+== Time/date restrictions on recurring messages ==
 
 When you schedule a recurring message, you can optionally enable restrictions on the time of day and day of week when the message is delivered. By default, these restrictions are enforced when each recurring instance of the message is scheduled but ''not'' when it is delivered, so if a message is delivered late because Thunderbird wasn’t running or your computer was asleep at the messages scheduled time, then the message will be sent immediately when Thunderbird wakes up even if the current time falls outside the time or weekday restrictions. If you would like these restrictions to be enforced at delivery time as well, [[#prefs|there’s a preference for that]].
 
-=== Mail Merge add-on ===
+= Mail Merge add-on =
 
 The [https://addons.thunderbird.net/thunderbird/addon/mail-merge/ Mail Merge add-on] supports Send Later. The following documentation for using Send Later with Mail Merge is courtesy of Alexander Bergmann, the author of Mail Merge. Thanks very much to Alexander for adding this feature to his add-on!
 
@@ -39,7 +39,7 @@ Mail Merge has a "Date" field in the Mail Merge Dialog as part of the "Mail" sec
 <code>{{Date}} {{Time}}</code><br />
 (There are probably other use cases with different variables as well.)
 
-=== Owl for Exchange add-on ===
+= Owl for Exchange add-on =
 
 The [https://addons.thunderbird.net/thunderbird/addon/owl-for-exchange/ Owl for Exchange] add-on allows Thunderbird to send and receive email through a Microsoft Exchange Server account. Send Later can be made to work with Owl for Exchange, but only if you configure an SMTP server for outbound messages. Please read on for an explanation and additional details.
 
@@ -81,7 +81,7 @@ To change which SMTP server your Owl account uses for Send Later messages:
 # Near the bottom of the window where it says "Outgoing Server (SMTP)", click on the pop-up menu and select the SMTP server you want to use.
 # Click "OK".
 
-=== Dynamic functions for complex scheduling rules ===
+= Dynamic functions for complex scheduling rules =
 
 The scheduling functionality built into Send Later is quite flexible, but sometimes you may want to implement more complex scheduling rules.
 
@@ -93,7 +93,7 @@ The editor contains three sample functions called <code>BusinessHours</code>, <c
 
 In fact, the <code>BusinessHours</code> function is an implementation of the "Send this message at the start of the next work day" logic I’ve been asked for so many times!
 
-==== Using dynamic scheduling functions ====
+== Using dynamic scheduling functions ==
 
 There are two ways to use a dynamic scheduling function
 
@@ -116,7 +116,7 @@ You can even specify arguments to be passed to the function. For example if you 
 
 You may not need to reinvent the wheel. Take a look at the [https://github.com/jikamens/send-later/tree/master/contrib/scheduling-functions library of dynamic functions] contributed by other Send Later users. Also, consider sharing the functions you create! That page has instructions there for adding to the library.
 
-==== Dynamic recurrence ====
+== Dynamic recurrence ==
 
 In addition to supporting arbitrary logic for scheduling a message once, dynamic functions can also support arbitrary logic for sending messages multiple times, i.e., for recurring messages. This is very powerful functionality, but it’s also a bit complicated, so bear with me while I walk you through it.
 
@@ -137,19 +137,19 @@ In addition, after one of the primary recurrence specifications shown above, the
 * "<code>between YYMM YYMM</code>" to indicate a time restriction; and
 * "<code>on d1 d2 ...</code>" to indicate a day-of-week restriction, where "<code>d1 d2 ...</code>" is a list of space-separated day numbers, with the numbering starting with 0 for Sunday.
 
-If, on the other hand, your function wants Send Later to call it repeatedly to do the scheduling, then it should set <code>nextspec</code> to <code>&quot;function &quot; + specname</code>. This specification string can also use the <code>between</code> and <code>on</code> modifiers shown above, but not the <code>/</code> modifier.
+If, on the other hand, your function wants Send Later to call it repeatedly to do the scheduling, then it should set <code>nextspec</code> to <code>"function " + specname</code>. This specification string can also use the <code>between</code> and <code>on</code> modifiers shown above, but not the <code>/</code> modifier.
 
 If your function takes arguments that control its behavior and/or keeps state between invocations, then those need to be assigned as an array to the <code>nextargs</code> variable before your function returns.
 
 If the function knows that the message it was just asked to schedule is the last one, then it should simply not set <code>nextspec</code> to anything (i.e., leave it <code>null</code>), and Send Later will use the final send time it provided and then not schedule the message any further.
 
-=== Suppressing scheduled message delivery ===
+= Suppressing scheduled message delivery =
 
 If you set the "Check every <u> # </u> minutes" option to "0", then Send Later won’t deliver scheduled drafts when their time comes; it’ll just leave them in your Drafts folder as if their delivery time has not yet arrived.
 
 In case you are wondering what use this might have… One clever Send Later user decided to eliminate the requirement for Thunderbird to be running all the time to deliver scheduled messages, by writing an independent service to scan for and deliver scheduled messages from his IMAP Drafts folder. Unfortunately, if he happened to be running Thunderbird when a draft was scheduled to be sent, then Thunderbird and his service might have tried to deliver the same draft at the same time, thus causing unpredictable behavior and/or duplicate messages. This is avoided by disabling Send Later from actually sending later, and only using it for its scheduling functionality.
 
-=== Server-side Send Later ===
+= Server-side Send Later =
 
 ''(This is very advanced usage. It can be complicated to set up, and things could go embarrassingly wrong if you mess it up. Proceed at your own risk.)''
 
@@ -169,9 +169,9 @@ After you follow these steps, the client will stop sending out scheduled message
 
 Remember that this only works if Thunderbird stays running on the server. Don’t forget to keep an eye on it and restart it if it shuts down. If you want to be especially careful, you can schedule a [[#recurring|recurring message]] to yourself as a simple monitor — if you don’t receive the recurring message at the scheduled time, you know that Thunderbird on the server has stopped running and you can log in and restart it.
 
-==== Accounts and identities on different computers ====
+= Accounts and identities on different computers =
 
-When you compose a draft message, Thunderbird inserts special, hidden settings into the message indicating the account and identity used to compose the draft. Although you don’t see them in the user interface, Thunderbird assigns numerical identifiers to accounts and identities; these numerical identifiers are what gets put into the hidden settings in the draft message. You can see these identifiers by looking in your <code>prefs.js</code> file (<code>Help &gt; Troubleshooting Information</code>, click on the button to open your profile directory, and load the file <code>prefs.js</code> in that directory into a text editor) for lines containing <code>mail.identity.id</code> and <code>mail.account.account</code>.
+When you compose a draft message, Thunderbird inserts special, hidden settings into the message indicating the account and identity used to compose the draft. Although you don’t see them in the user interface, Thunderbird assigns numerical identifiers to accounts and identities; these numerical identifiers are what gets put into the hidden settings in the draft message. You can see these identifiers by looking in your <code>prefs.js</code> file (<code>Help > Troubleshooting Information</code>, click on the button to open your profile directory, and load the file <code>prefs.js</code> in that directory into a text editor) for lines containing <code>mail.identity.id</code> and <code>mail.account.account</code>.
 
 When you only use Thunderbird on one machine, you never have to worry about what those hidden identifiers are. However, when you try to share accounts between multiple Thunderbird installations, and you have more than one account and/or identity configured, then you will run into problems if the identifiers for the accounts and identifiers are different. In particular, if you configure things as described above to schedule messages from one computer and send them from another, and the account or identity numbers don’t match on the two computers, ''then the scheduled messages will be sent from the wrong identity and/or account.''
 
@@ -181,7 +181,7 @@ There are several ways to avoid this problem:
 # Create a new Thunderbird profile on the second computer, then quit out of Thunderbird there without configuring any accounts, load the new profile’s <code>prefs.js</code> into a text editor, and copy all the <code>mail.account*</code>, <code>mail.identity.*</code>, <code>mail.server.*</code>, and <code>mail.smtp*</code>, lines from your old <code>prefs.js</code> file to the new one, omitting any lines that have hard-coded file paths in them. Then restart Thunderbird on the new computer and log into all the accounts and send test messages from all your identities so that Thunderbird’s password manager can save all the necessary passwords.
 # Edit <code>prefs.js</code> by hand (with Thunderbird not running!) on one of the computers to swap around the numbers for all the accounts, identities, servers, and SMTP servers so they match the numbers on the other computers. ''Editing prefs.js is dangerous, and this is not for the faint of heart, and make sure you save a backup copy you can restore if you screw things up!''
 
-=== Making "Send" do "Send Later" only some of the time ===
+= Making "Send" do "Send Later" only some of the time =
 
 You may be in a situation where some of the time, you want to make sure to schedule every message you send, while other times, you want to send messages right away. For example, you might catch up on work late at night, but letting your clients know that might give them the incorrect impression that you don’t mind if they call you at god-awful hours :-).
 
@@ -194,7 +194,7 @@ Most cases like this can be handled with [[#dynamic|dynamic scheduling functions
 Here’s an example of code you can put in <code>userChrome.js</code> to solve the problem above, i.e., you want the "Send" button to do "Send Later" after hours:
 
 <pre>// Set up a timer to call a function every five minutes to check
-// whether we want the &quot;Send&quot; button to actually do &quot;Send Later&quot;.
+// whether we want the "Send" button to actually do "Send Later".
 
 // This is the function that the timer will call.
 var SendButtonPrefCallback = {
@@ -203,16 +203,16 @@ var SendButtonPrefCallback = {
     // Sunday or Saturday
     var weekend = now.getDay() == 0 || now.getDay() == 6;
     // Before 9am
-    var early = now.getHours() &lt; 9;
+    var early = now.getHours() < 9;
     // After 5pm
-    var late = now.getHours() &gt; 4;
+    var late = now.getHours() > 4;
     // Put it all togther
     var do_popup = weekend || early || late;
     // Set the appropriate Send Later preference
     var prefService = Components
-        .classes[&quot;@mozilla.org/preferences-service;1&quot;]
+        .classes["@mozilla.org/preferences-service;1"]
         .getService(Components.interfaces.nsIPrefBranch);
-    prefService.setBoolPref(&quot;extensions.sendlater3.sendbutton&quot;, do_popup);
+    prefService.setBoolPref("extensions.sendlater3.sendbutton", do_popup);
     }
 }
 
@@ -221,7 +221,7 @@ var SendButtonPrefTimer = null;
 
 // Now set up the timer.
 if (! SendButtonPrefTimer) {
-    SendButtonPrefTimer = Components.classes[&quot;@mozilla.org/timer;1&quot;]
+    SendButtonPrefTimer = Components.classes["@mozilla.org/timer;1"]
     .createInstance(Components.interfaces.nsITimer);
     SendButtonPrefTimer.initWithCallback(
     SendButtonPrefCallback,
@@ -235,7 +235,7 @@ if (! SendButtonPrefTimer) {
 // that happen then to try to figure out how to make it run in only
 // one window.</pre>
 
-=== Checking for scheduled messages more than once per minute ===
+= Checking for scheduled messages more than once per minute =
 
 If you need to control when messages are sent with smaller granularity than one minute, you can tweak the Send Later configuration options to specify more exactly how often to check for scheduled messages:
 
