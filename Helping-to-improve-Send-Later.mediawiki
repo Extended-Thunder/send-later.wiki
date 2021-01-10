@@ -1,29 +1,9 @@
-== Translations ==
+= Translations =
 
 If the add-on’s messages display in a different language than the rest of Thunderbird, then that means that it hasn’t been translated for your language. Translating the add-on is done through [https://crwd.in/send-later Crowdin] and is quite easy. Everything you need to know is explained [https://github.com/Extended-Thunder/send-later/blob/master/TRANSLATING.md here].
 
 I am happy to help you out if you encounter any problems with Crowdin or have any questions, and the wonderful team of current translators are available to help as well. If you are interested in translating the add on into your language, feel free to either [[#help|start a discussion about it]], or just jump right in on Crowdin. Thanks!
 
-== Hacking ==
+= Hacking =
 
 The complete source code for the add-on is [https://github.com/Extended-Thunder/send-later available on Github]. Code contributions are very welcome!
-
-== Getting help ==
-
-=== Discussion forum ===
-
-Most support questions can be handled through Send Later’s [https://github.com/Extended-Thunder/send-later/discussions discussion forum]. Be sure to check whether your question has been asked/answered already, and post a new discussion topic if not.
-
-=== Reporting bugs ===
-
-All known bugs in Send Later are tracked through the project’s [https://github.com/Extended-Thunder/send-later/issues issue tracker]. Please check whether your bug has already been reported, and if not then please either report it yourself, or [mailto:send-later-support@extended-thunder.org?subject=Send%20Later contact us] and we will do our best to get it sorted out.
-
-=== Contacting the maintainers ===
-
-'''If and only if your question or comment cannot be addressed through the discussion forum''', then [mailto:send-later-support@extended-thunder.org?subject=Send%20Later e-mail us directly] and we will respond as soon as we can. '''Please check the discussion forum and issue tracker first, to see whether your question has already been addressed.'''
-
-=== Other resources ===
-
-The kind folks at [http://www.tch-support.com/ TCH-Support] have published a [https://www.youtube.com/watch?v=XaWLWWFy9r8 video tutorial] in German of how to use Send Later. They’ve also produced an [https://www.youtube.com/watch?v=5bhLO9GQIsA English version].
-
-'''Note:''' There may be minor differences, since these videos were produced for a previous version of Send Later, but most of it should still apply.
