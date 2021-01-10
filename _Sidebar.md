@@ -1,4 +1,4 @@
-[[Home]]  
+[[Introduction]]  
 [[Installation]]  
 [[Basic Usage]]  
 [[Preferences]]
