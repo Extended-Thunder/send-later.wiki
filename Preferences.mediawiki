@@ -5,7 +5,7 @@ You can get to the add-on’s preferences page in two ways:
 
 Here is the main preferences screen, followed by explanations of the various settings:
 
-[[File:assets/v8-options.png]]
+<img src="https://extended-thunder.github.io/send-later/assets/v8-options.png">
 
 === Check every <u> # </u> minutes ===
 
