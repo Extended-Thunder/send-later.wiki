@@ -6,5 +6,6 @@
 ### [[Advanced Usage]]  
 ### [[Troubleshooting]]  
 ### [[Helping to improve Send Later]]  
+#### - [[Translating]]  
 ### [[Getting help]]  
 ### [[Credits]]
