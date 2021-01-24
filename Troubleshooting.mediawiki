@@ -71,7 +71,7 @@ If your messages aren’t being delivered or are being delivered multiple times,
 # Note the directory in which your local folders are stored.
 # Browse to that directory.
 # Exit completely from Thunderbird.
-# Delete Outbox and Outbox.msf in the Local Folders directory if they exist. Also delete “Unsent Messages” and “Unsent Messages.msf” if they exist. If neither of them exists, then you’ll have to use the advanced configuration editor (described [[#config-editor|above]]) in Thunderbird and look at the setting <code>mail.default_sendlater_uri</code> to find out the name of your Outbox folder on disk and then delete it (after exiting again from Thunderbird).
+# Delete Outbox and Outbox.msf in the Local Folders directory if they exist. Also delete “Unsent Messages” and “Unsent Messages.msf” if they exist. If neither of them exists, then you’ll have to use the advanced configuration editor in Thunderbird and look at the setting <code>mail.default_sendlater_uri</code> to find out the name of your Outbox folder on disk and then delete it (after exiting again from Thunderbird).
 # Try scheduling a message with Send Later again and see if the problem is gone.
 
 == Corrupt Drafts folders ==
