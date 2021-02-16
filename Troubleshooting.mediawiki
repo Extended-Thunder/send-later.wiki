@@ -2,11 +2,11 @@
 
 == Are you using the add-on correctly? ==
 
-If scheduled messages get moved into your Outbox (underneath Local Folders) at the scheduled send time but don’t get delivered from there, then the first thing to do is confirm that you haven’t ''told'' Send Later not to deliver messages. Open Send Later’s preferences (click “Send Later” at the bottom of the main window and select “Send Later preferences” from the menu) and make sure the box next to “Trigger unsent message delivery from Outbox” is checked. It is checked by default, so if it isn’t, then you unchecked it for some reason, and you should check it and click “OK” to save the change. Then, to cause past messages that were previously put into the Outbox to be delivered, select the <code>File &gt; Send Unsent Messages</code> menu command. If that’s not the problem, then read on.
+If scheduled messages get moved into your Outbox (underneath Local Folders) at the scheduled send time but don’t get delivered from there, then the first thing to do is confirm that you haven’t ''told'' Send Later not to deliver messages. Open Send Later’s preferences (click “Send Later” at the bottom of the main window and select “Send Later preferences” from the menu) and make sure the box next to “Trigger unsent message delivery from Outbox” is checked. It is checked by default, so if it isn’t, then you unchecked it for some reason, and you should check it and click “OK” to save the change. Then, to cause past messages that were previously put into the Outbox to be delivered, select the <code>File > Send Unsent Messages</code> menu command. If that’s not the problem, then read on.
 
 Another common mistake when using the add-on is clicking on the “Put in Outbox” button rather than the “Send at …” button.
 
-If you instead click the ’Put in Outbox&quot; button below it, then you’re not scheduling the message for later delivery, you’re putting it directly into the Outbox to be sent the next time you do <code>File &gt; Send Unsent Messages</code> or the next time Send Later delivers a separate scheduled message, since every time Send Later delivers a message, ''all'' pending messages in the Outbox are delivered.
+If you instead click the ’Put in Outbox&quot; button below it, then you’re not scheduling the message for later delivery, you’re putting it directly into the Outbox to be sent the next time you do <code>File > Send Unsent Messages</code> or the next time Send Later delivers a separate scheduled message, since every time Send Later delivers a message, ''all'' pending messages in the Outbox are delivered.
 
 Make sure you are using the add-on properly and its preferences are set correctly before proceeding with the following troubleshooting steps.
 
@@ -30,13 +30,14 @@ If you get an error at this point, then ''Send Later is not the problem.'' Rathe
 * corrupt Outbox folder — see [[#corrupt-outbox|below]] for how to repair it;
 * full Windows temporary directory — see [[#wintemp|below]] for how to repair it;
 * your hard disk is full; or
-* something is broken in your Thunderbird profile — unfortunately the only way I’ve been able to find to resolve this is to [https://support.mozilla.org/en-US/kb/using-multiple-profiles migrate to a new Thunderbird profile] and get rid of the old one.
+* something is broken in your Thunderbird profile. This can happen for various reasons. Unfortunately the only reliable way to resolve this is to [https://support.mozilla.org/en-US/kb/using-multiple-profiles migrate to a new Thunderbird profile] and get rid of the old one.  
+**Note: A potentially quicker option is [https://github.com/Extended-Thunder/send-later/issues/292 described here], but only attempt it if you're comfortable modifying Thunderbird's internal configuration parameters.
 
 === Test #2 ===
 
 # Start with a successful Test #1, above.
 # Check the “Outbox” folder underneath “Local Folders” and confirm that the message you composed is there.
-# Select the <code>File &gt; Send Unsent Messages</code> command and confirm that the message in your Outbox folder is sent successfully.
+# Select the <code>File > Send Unsent Messages</code> command and confirm that the message in your Outbox folder is sent successfully.
 
 If the “Send Unsent Messages” command is grayed out in the menu, i.e., you cannot execute it even though there is a message in the Outbox, or if the message does not send successfully when you execute this command, then ''Send Later is not the problem.'' Rather, one of the problems and solutions listed above in “Test #1” applies.
 
@@ -78,7 +79,7 @@ If your messages aren’t being delivered or are being delivered multiple times,
 
 A good sign that one of your Drafts folders is corrupted is if Send Later isn’t noticing that there are scheduled messages, i.e., the message at the bottom of your Thunderbird window says “IDLE” instead of “PEND 1”, “PEND 2”, etc. However, if messages aren’t getting sent at the scheduled time, then you may still have a corrupted Drafts folder even if the message says “PEND”.
 
-# Locate the Drafts folders for all of your accounts. The easiest way to do that, if you have multiple accounts, is to switch to the unified folder view (<code>View &gt; Folders &gt; Unified</code>) and expand “Drafts”.
+# Locate the Drafts folders for all of your accounts. The easiest way to do that, if you have multiple accounts, is to switch to the unified folder view (<code>View > Folders > Unified</code>) and expand “Drafts”.
 # Right click on each one and select “Properties…”.
 # Click the “Repair Folder” button in each Properties window, then click “OK”.
 
@@ -86,7 +87,7 @@ A good sign that one of your Drafts folders is corrupted is if Send Later isn’
 
 == Full temporary directory on Windows ==
 
-If your Windows temporary directory ends up with too many files in it, which is partially Thunderbird’s fault since it has a habit of creating temporary files and not deleting them, then both Send Later and Thunderbird may start malfunctioning. The two surefire signs of this are, (a) Send Later is able to copy messages into your Outbox for delivery, but once they’re there, Thunderbird fails to deliver them, and (b) when there are messages in your Outbox, the <code>File &gt; Send Unsent Messages</code> command doesn’t work, or is greyed out and can’t even be selected. If you this you may be running into this problem, you should run the Windows Disk Cleanup utility and tell it to clean up temporary files.
+If your Windows temporary directory ends up with too many files in it, which is partially Thunderbird’s fault since it has a habit of creating temporary files and not deleting them, then both Send Later and Thunderbird may start malfunctioning. The two surefire signs of this are, (a) Send Later is able to copy messages into your Outbox for delivery, but once they’re there, Thunderbird fails to deliver them, and (b) when there are messages in your Outbox, the <code>File > Send Unsent Messages</code> command doesn’t work, or is greyed out and can’t even be selected. If you this you may be running into this problem, you should run the Windows Disk Cleanup utility and tell it to clean up temporary files.
 
 == Send errors with Gmail when Thunderbird is configured to save copies ==
 
