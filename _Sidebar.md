@@ -1,3 +1,4 @@
+<!--
 ### [[Introduction|Home]]
 ### [[Installation]]
 ### [[Basic Usage]]
@@ -9,3 +10,4 @@
 #### - [[Translating]]  
 ### [[Getting help]]  
 ### [[Credits]]
+-->
